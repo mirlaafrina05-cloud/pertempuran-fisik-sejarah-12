@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif: Pertempuran Fisik Mempertahankan Kemerdekaan</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 90%;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #e63946;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #intro {
+            text-align: center;
+        }
+        #question-container {
+            display: none;
+        }
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+        .options li {
+            margin-bottom: 10px;
+            padding: 12px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .options li:hover {
+            background-color: #d8e2dc;
+        }
+        .selected {
+            background-color: #ffb4a2 !important;
+            font-weight: bold;
+        }
+        .correct {
+            background-color: #90ee90 !important;
+            font-weight: bold;
+        }
+        .incorrect {
+            background-color: #ffcccb !important;
+            font-weight: bold;
+        }
+        #feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        #score-container {
+            display: none;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #e63946;
+        }
+        button {
+            background-color: #1d3557;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #457b9d;
+        }
+        #explanation {
+            margin-top: 15px;
+            font-style: italic;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="intro">
+        <h1>Kuis Pengetahuan: Pertempuran Fisik Mempertahankan Kemerdekaan</h1>
+        <p>Uji pengetahuanmu tentang berbagai pertempuran heroik yang dilakukan rakyat Indonesia untuk mempertahankan kemerdekaan dari tangan penjajah. Kuis ini terdiri dari 5 soal pilihan ganda. Selamat mengerjakan!</p>
+        <button id="start-btn">Mulai Kuis!</button>
+    </div>
+
+    <div class="container" id="question-container">
+        <div id="question"></div>
+        <ul class="options" id="options"></ul>
+        <div id="feedback">
+            <p id="feedback-text"></p>
+            <p id="explanation"></p>
+        </div>
+        <button id="next-btn" style="display: none;">Lanjut</button>
+    </div>
+
+    <div class="container" id="score-container">
+        <h2>Kuis Selesai!</h2>
+        <p>Skor Akhir Anda: <span id="score"></span> / <span id="total"></span></p>
+        <button id="restart-btn">Main Lagi</button>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "1. Pertempuran 10 November 1945 di Surabaya dikenal sebagai Hari Pahlawan. Siapakah pemimpin pasukan Inggris yang tewas dalam pertempuran tersebut sehingga memicu kemarahan pihak Inggris?",
+                options: [
+                    "Jenderal Douglas MacArthur",
+                    "Brigadir Jenderal Aubertin Mallaby",
+                    "Lord Louis Mountbatten",
+                    "Jenderal Philip Christison"
+                ],
+                answer: 1,
+                explanation: "Brigadir Jenderal Aubertin Mallaby tewas dalam sebuah baku tembak di sekitar Jembatan Merah pada 30 Oktober 1945. Kematiannya memicu kemarahan pihak Inggris dan ultimatum untuk menyerahkan senjata, yang akhirnya memicu Pertempuran 10 November 1945."
+            },
+            {
+                question: "2. Pertempuran Ambarawa yang terjadi antara Oktober-Desember 1945 terkenal dengan strategi 'pengepungan'. Siapa panglima TKR yang memimpin strategi tersebut dan kemudian diabadikan menjadi nama museum di Ambarawa?",
+                options: [
+                    "Jenderal Sudirman",
+                    "Letnan Kolonel Isdiman",
+                    "Kolonel Gatot Subroto",
+                    "Letnan Kolonel M. Sarbini"
+                ],
+                answer: 2,
+                explanation: "Kolonel Gatot Subroto adalah salah satu panglima dalam Pertempuran Ambarawa. Strategi 'pengepungan' yang dilancarkan berhasil memukul mundur tentara Sekutu. Untuk mengenang jasanya, nama Gatot Subroto diabadikan menjadi nama Museum Palagan Ambarawa."
+            },
+            {
+                question: "3. Bandung Lautan Api adalah peristiwa heroik dimana rakyat membumihanguskan Bandung Selatan. Apa alasan TENTARA Republik Indonesia melakukan tindakan tersebut?",
+                options: [
+                    "Sebagai bentuk protes terhadap pemerintah pusat",
+                    "Untuk mencegah tentara Sekutu dan NICA menggunakan Bandung Selatan sebagai markas strategis militer",
+                    "Karena kekurangan logistik dan persenjataan",
+                    "Untuk memindahkan ibu kota negara ke Yogyakarta"
+                ],
+                answer: 1,
+                explanation: "Ultimatum Sekutu agar TRI meninggalkan Bandung Selatan akan membuat daerah tersebut jatuh ke tangan Sekutu dan NICA. Untuk mencegah mereka memanfaatkannya, TRI dengan berat hati membumihanguskan Bandung Selatan pada 23 Maret 1946."
+            },
+            {
+                question: "4. Pertempuran Medan Area terkenal dengan peristiwa 'Palang Merah di atas awan'. Apa yang dimaksud dengan peristiwa tersebut?",
+                options: [
+                    "Pesawat Sekutu yang membawa simbol Palang Merah ditembak jatuh",
+                    "Pengibaran bendera Palang Merah di hotel ter tinggi di Medan",
+                    "Pesawat Dakota RI yang ditembak Belanda saat akan mendarat di Medan",
+                    "Pembentukan organisasi Palang Merah pertama di Medan"
+                ],
+                answer: 2,
+                explanation: "Peristiwa 'Palang Merah di atas awan' merujuk pada ditembaknya pesawat Dakota RI yang sedang mengangkut obat-obatan (simbol Palang Merah) oleh Belanda pada 29 Juli 1947. Pesawat tersebut ditembak saat akan mendarat di Bandara Polonia, Medan. Peristiwa ini semakin memicu kemarahan rakyat Indonesia."
+            },
+            {
+                question: "5. Serangan Umum 1 Maret 1949 di Yogyakarta memiliki tujuan diplomatik yang sangat penting, yaitu...",
+                options: [
+                    "Menguasai kembali ibu kota Yogyakarta secara permanen",
+                    "Menangkap Jenderal Spoor, panglima tentara Belanda",
+                    "Membuktikan kepada dunia internasional bahwa TNI dan Republik Indonesia masih exist meskipun Yogyakarta diduduki",
+                    "Memicu perang saudara antara pendukung pemerintah dan oposisi"
+                ],
+                answer: 2,
+                explanation: "Tujuan utama Serangan Umum 1 Maret 1949 adalah untuk membuktikan kepada dunia internasional (terutama PBB) bahwa Indonesia masih ada dan TNI masih kuat, bukan sekadar gerilya seperti klaim Belanda. Hal ini berhasil mempengaruhi opini dunia dan mendukung perjuangan diplomasi di forum PBB."
+            }
+        ];
+
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+        const introContainer = document.getElementById('intro');
+        const questionContainer = document.getElementById('question-container');
+        const scoreContainer = document.getElementById('score-container');
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const feedbackElement = document.getElementById('feedback');
+        const feedbackText = document.getElementById('feedback-text');
+        const explanationText = document.getElementById('explanation');
+        const scoreElement = document.getElementById('score');
+        const totalElement = document.getElementById('total');
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        startBtn.addEventListener('click', startGame);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', restartGame);
+
+        function startGame() {
+            introContainer.style.display = 'none';
+            questionContainer.style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            resetState();
+            const currentQuestion = questions[currentQuestionIndex];
+            questionElement.innerText = currentQuestion.question;
+
+            currentQuestion.options.forEach((option, index) => {
+                const li = document.createElement('li');
+                li.innerText = option;
+                li.addEventListener('click', () => selectOption(index, li));
+                optionsElement.appendChild(li);
+            });
+        }
+
+        function selectOption(index, liElement) {
+            if (selectedOption !== null) return;
+            selectedOption = index;
+            const allOptions = optionsElement.querySelectorAll('li');
+            allOptions.forEach(option => option.classList.remove('selected'));
+            liElement.classList.add('selected');
+
+            const currentQuestion = questions[currentQuestionIndex];
+            if (index === currentQuestion.answer) {
+                liElement.classList.add('correct');
+                score++;
+                feedbackText.innerText = "Jawaban Benar! ✅";
+            } else {
+                liElement.classList.add('incorrect');
+                allOptions[currentQuestion.answer].classList.add('correct');
+                feedbackText.innerText = "Jawaban Salah! ❌";
+            }
+            explanationText.innerText = currentQuestion.explanation;
+            feedbackElement.style.display = 'block';
+            nextBtn.style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showScore();
+            }
+        }
+
+        function showScore() {
+            questionContainer.style.display = 'none';
+            scoreContainer.style.display = 'block';
+            scoreElement.innerText = score;
+            totalElement.innerText = questions.length;
+        }
+
+        function restartGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreContainer.style.display = 'none';
+            introContainer.style.display = 'block';
+        }
+
+        function resetState() {
+            selectedOption = null;
+            optionsElement.innerHTML = '';
+            feedbackElement.style.display = 'none';
+            nextBtn.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
